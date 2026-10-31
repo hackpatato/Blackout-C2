@@ -2,9 +2,12 @@ package tcp
 
 import (
 	"bufio"
+	"encoding/json"
 	"fmt"
 	"net"
+	"BlackoutServer/data"
 )
+
 
 
 func Server() {
@@ -26,6 +29,8 @@ func Server() {
 		go handleClient(conn)
 	}
 }
+
+
 func handleClient(conn net.Conn) {
 	defer conn.Close()
 	fmt.Println("new client connected", conn.RemoteAddr().String())
@@ -35,6 +40,17 @@ func handleClient(conn net.Conn) {
 	for scanner.Scan() {
 		line := scanner.Text()
 		fmt.Println("line", line)
+
+		var msg data.SystemUser
+		err := json.Unmarshal([]byte(line), &msg)
+		if err != nil {
+			fmt.Println("json marshal error", err)
+			continue
+		}
+		err = data.SaveToDatabase(msg)
+		if err != nil {
+			fmt.Println("registery error",err)
+		}
 	}
 
 	if err := scanner.Err(); err != nil {
