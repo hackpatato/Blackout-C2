@@ -1,0 +1,25 @@
+import subprocess
+print("Welcome Blackout C2 Lite builder.\n if you want a build client press 1 , if you want build a server press 2")
+print("(note : Please set up the server and obtain the server address before building the implant.)")
+userinputs = input("implant (1) or server (2)", )
+if userinputs == "1":
+    end = subprocess.run(
+    ["make"],
+    cwd="./implant",
+    capture_output=True,
+    text=True,
+    check=False,
+    )
+    print("buil is ok. go ./impant ")
+if userinputs == "2":
+    end = subprocess.run(
+    ["make"],
+    cwd="./server",
+    capture_output=True,
+    text=True,
+    check=False,
+    )
+    print("buil is ok. go ./server ")
+
+else :
+    print("error write 1 or 2 you write:", userinputs)
