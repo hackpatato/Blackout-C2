@@ -4,9 +4,9 @@ import (
 	"os/exec"
 	"strings"
 )
-
-func CommandRunApp(app string,parameters string ,Commandinput string) (string, error) {
-	cmd := exec.Command(app , parameters)
+// this is for running commands. 
+func CommandRunApp(Commandinput string) (string, error) {
+	cmd := exec.Command(Commandinput)
 	cmd.Stdin = strings.NewReader(Commandinput)
 	var out strings.Builder
 	cmd.Stdout = &out

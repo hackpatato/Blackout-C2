@@ -5,9 +5,10 @@ import (
 	"fmt"
 	"net"
 	"sync"
+	
 )
 
-var ServerAddres = "127.0.0.1:8080"
+var ServerAddress = "127.0.0.1:8080"
 
 type LastMessage struct {
 	Text       string
@@ -16,6 +17,9 @@ type LastMessage struct {
 var (
 	lastMsgMu  sync.RWMutex
 	lastMsgVal LastMessage
+
+	connMu     sync.Mutex
+	activeConn net.Conn
 ) 
 func GetLastMessage() LastMessage {
 	lastMsgMu.RLock()
@@ -26,51 +30,56 @@ func GetLastMessage() LastMessage {
 func setLastMessage(text string) {
 	lastMsgMu.Lock()
 	defer lastMsgMu.Unlock()
-	lastMsgVal = LastMessage{
-		Text:       text,
-	}
+	lastMsgVal = LastMessage{Text: text}
 }
 
 // ---
-func ReciveMsg() {
-	listener, err := net.Listen("tcp", ServerAddres)
+func ConnectAndListen() error {
+	conn, err := net.Dial("tcp", ServerAddress)
 	if err != nil {
-		fmt.Println("server not started", err)
-		return
+		return err
 	}
 
-	defer listener.Close()
+	connMu.Lock()
+	activeConn = conn
+	connMu.Unlock()
 
-	fmt.Println("tcp is started, waiting connet")
-
-	for {
-		conn, err := listener.Accept()
-		if err != nil {
-			fmt.Println("listener accept error ", err)
-			continue
-		}
-		go HandleConnection(conn)
-	}
-
+	go readLoop(conn)
+	return nil
 }
 
-func HandleConnection(conn net.Conn) {
-	defer conn.Close()
-	addr := conn.RemoteAddr().String()
-	fmt.Println("new client connected", addr)
+func SendMessage(text string) error {
+	connMu.Lock()
+	conn := activeConn
+	connMu.Unlock()
+
+	if conn == nil {
+		return fmt.Errorf("baglanti acik degil")
+	}
+
+	_, err := fmt.Fprintln(conn, text) // scanner.Scan() için \n ekler
+	return err
+}
+
+func readLoop(conn net.Conn) {
+	defer func() {
+		conn.Close()
+		connMu.Lock()
+		if activeConn == conn {
+			activeConn = nil
+		}
+		connMu.Unlock()
+	}()
 
 	scanner := bufio.NewScanner(conn)
+	const maxLineSize = 1 * 1024 * 1024
+	scanner.Buffer(make([]byte, 0, 64*1024), maxLineSize)
 
 	for scanner.Scan() {
-		line := scanner.Text()
-		setLastMessage(line)
-
+		setLastMessage(scanner.Text())
 	}
 
 	if err := scanner.Err(); err != nil {
-		fmt.Println("reading error ", err)
-
+		fmt.Println("reading error:", err)
 	}
-
-	fmt.Println("client is disconted", addr)
 }

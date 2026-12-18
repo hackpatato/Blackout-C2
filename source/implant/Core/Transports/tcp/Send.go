@@ -14,7 +14,7 @@ import (
 func TcpSend() error {
 	userStruct := Whoami.Whoami()
 
-	conn, err := net.DialTimeout("tcp", ServerAddres, 3*time.Second)
+	conn, err := net.DialTimeout("tcp", ServerAddress, 3*time.Second)
 	if err != nil {
 		return fmt.Errorf("connection error: %w", err)
 	}
@@ -37,8 +37,3 @@ func TcpSend() error {
 	return nil
 }
 
-
-func SendCommandOutput() {
-
-
-}
