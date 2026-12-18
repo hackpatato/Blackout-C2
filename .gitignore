@@ -3,6 +3,12 @@
 /dontpush
 /env
 /build
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
 #tls 
 .crt
 .key
