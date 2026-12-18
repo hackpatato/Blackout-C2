@@ -17,6 +17,9 @@
   <img src="İmages/Logo.svg" alt="My Logo" width="360">
 
 
+### Legal Disclaimer
+Read `Disclaimer.md`
+
 ## Run
 
 ```
