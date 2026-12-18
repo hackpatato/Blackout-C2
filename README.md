@@ -18,7 +18,7 @@
 
 
 ### Legal Disclaimer
-Read `Disclaimer.md`
+Read `DISCLAIMER.md`
 
 ## Run
 
