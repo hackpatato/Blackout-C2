@@ -1,0 +1,8 @@
+.exe
+.o
+/dontpush
+/env
+/build
+#tls 
+.crt
+.key

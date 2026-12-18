@@ -4,11 +4,36 @@ import (
 	"bufio"
 	"fmt"
 	"net"
+	"sync"
 )
 
+var ServerAddres = "127.0.0.1:8080"
 
+type LastMessage struct {
+	Text       string
+}
+
+var (
+	lastMsgMu  sync.RWMutex
+	lastMsgVal LastMessage
+) 
+func GetLastMessage() LastMessage {
+	lastMsgMu.RLock()
+	defer lastMsgMu.RUnlock()
+	return lastMsgVal
+}
+
+func setLastMessage(text string) {
+	lastMsgMu.Lock()
+	defer lastMsgMu.Unlock()
+	lastMsgVal = LastMessage{
+		Text:       text,
+	}
+}
+
+// ---
 func ReciveMsg() {
-	listener, err := net.Listen("tcp", "127.0.0.1:8080")
+	listener, err := net.Listen("tcp", ServerAddres)
 	if err != nil {
 		fmt.Println("server not started", err)
 		return
@@ -31,14 +56,14 @@ func ReciveMsg() {
 
 func HandleConnection(conn net.Conn) {
 	defer conn.Close()
-	fmt.Println("new client connected", conn.RemoteAddr().String())
+	addr := conn.RemoteAddr().String()
+	fmt.Println("new client connected", addr)
 
 	scanner := bufio.NewScanner(conn)
 
 	for scanner.Scan() {
 		line := scanner.Text()
-		fmt.Println("line", line)
-
+		setLastMessage(line)
 
 	}
 
@@ -47,5 +72,5 @@ func HandleConnection(conn net.Conn) {
 
 	}
 
-	fmt.Println("client is disconted", conn.RemoteAddr().String())
+	fmt.Println("client is disconted", addr)
 }
