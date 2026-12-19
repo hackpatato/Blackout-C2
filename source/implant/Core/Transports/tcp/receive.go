@@ -13,7 +13,7 @@ import (
 
 var (
 	ServerAddress  = "127.0.0.1:8080"
-	TLSServerName  = "127.0.0.1" // sertifikadaki SAN ile birebir aynı olmalı
+	TLSServerName  = "127.0.0.1" 
 	ClientCertFile = "client.crt"
 	ClientKeyFile  = "client.key"
 	CACertFile     = "ca.crt"
@@ -55,7 +55,7 @@ func loadClientMTLSConfig() (*tls.Config, error) {
 
 	rootCAs := x509.NewCertPool()
 	if !rootCAs.AppendCertsFromPEM(caPEM) {
-		return nil, fmt.Errorf("ca sertifikasi yuklenemedi: %s", CACertFile)
+		return nil, fmt.Errorf("CACertFile error: %s", CACertFile)
 	}
 
 	return &tls.Config{
@@ -88,7 +88,7 @@ func ConnectAndListen() error {
 	}
 
 	if HandshakeTime > 0 {
-		_ = tlsConn.SetDeadline(time.Time{}) // okuma/yazma döngüsünü kilitleme
+		_ = tlsConn.SetDeadline(time.Time{}) 
 	}
 
 	connMu.Lock()
@@ -105,7 +105,7 @@ func SendMessage(text string) error {
 	connMu.Unlock()
 
 	if conn == nil {
-		return fmt.Errorf("baglanti acik degil")
+		return fmt.Errorf("net open error")
 	}
 
 	_, err := fmt.Fprintln(conn, text) 
