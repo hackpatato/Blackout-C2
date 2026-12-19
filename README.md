@@ -8,14 +8,14 @@ Blackout C2 LİTE is a C2 framework that runs on both Linux and Windows. Its dev
 
  ## Quote
  **Don't you worry, it's gonna be like I'm not even here**
- 
+- Lalo Salamanca
+
 ## Contributing
 
 Contributions are always welcome!
 
 See `contributing.md` for ways to get started.
 
--Lalo Salamanca
 
 <div align="center">
 
