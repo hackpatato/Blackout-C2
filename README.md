@@ -4,11 +4,16 @@
 [![GPLv3 License](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://opensource.org/licenses/)
 
 
- “Lightweight, simple, and fast”—these are our core motivations in developing Blackout C2 Lite. Blackout C2 Lite is a next-generation C2 framework that you can use in red teaming and CTF activities. It is highly customizable. 
-
+Blackout C2 LİTE is a C2 framework that runs on both Linux and Windows. Its development goal is to create a fast, easy-to-use C2 tool.
 
  ## Quote
  **Don't you worry, it's gonna be like I'm not even here**
+ 
+## Contributing
+
+Contributions are always welcome!
+
+See `contributing.md` for ways to get started.
 
 -Lalo Salamanca
 
