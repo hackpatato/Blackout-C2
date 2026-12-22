@@ -1,4 +1,6 @@
-package windows
+//go:build windows
+
+package persistence
 
 import (
 	"os"

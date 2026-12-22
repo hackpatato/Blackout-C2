@@ -1,4 +1,4 @@
-module BlackoutC2Lite
+module BlackoutC2Lite.windows
 
 go 1.27.1
 

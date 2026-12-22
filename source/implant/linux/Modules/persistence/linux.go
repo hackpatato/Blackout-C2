@@ -1,7 +1,5 @@
 package linux
 
-
-
 import (
 	"fmt"
 	"os"
@@ -9,7 +7,8 @@ import (
 	"path/filepath"
 )
 
-func LinuxStarup() error {
+func Persistence() error {
+	
 	const serviceName = "Blackcat.service"
 
 	home, err := os.UserHomeDir()

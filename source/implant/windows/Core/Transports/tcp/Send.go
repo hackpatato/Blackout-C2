@@ -2,7 +2,7 @@ package tcp
 
 import (
 	"crypto/tls"
-	"BlackoutC2Lite/Modules/Execution/Whoami"
+	"BlackoutC2Lite.windows/Modules/Execution/Whoami"
 	"encoding/json"
 	"fmt"
 	"net"
