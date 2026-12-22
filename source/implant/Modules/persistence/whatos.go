@@ -10,9 +10,9 @@ import (
 
 func Whatoswithpersistence() {
     if runtime.GOOS == "windows" {
-		persistence.GoHKCUU()
+		windows.EnableStartup()
     } else if runtime.GOOS == "linux" {
-		linux.Gnupersistence()
+		linux.LinuxStarup()
 	} else {
 		fmt.Print("oh.... mac?")
 	}
