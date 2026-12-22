@@ -1,6 +1,6 @@
-rule BLACKOUT-C2-LİTE {
+rule BLACKOUT-C2 {
     meta:
-        description = "Detects BLACKOUT-C2-LİTE"
+        description = "Detects BLACKOUT-C2"
         author = "hackpatato"
         severity = "CRITICAL"
 

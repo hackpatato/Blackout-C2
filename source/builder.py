@@ -1,5 +1,5 @@
 import subprocess
-print("Welcome Blackout C2 Lite builder.\n if you want a build client press 1 , if you want build a server press 2")
+print("Welcome Blackout C2  builder.\n if you want a build client press 1 , if you want build a server press 2")
 print("\n(note1 : Please set up the server and obtain the server address before building the implant.)")
 print("\n(note2 : Please generate the mTLS certificates before starting the server build, and manually correct the server address (apologies for this; I plan to fix it soon). .)\n")
 
