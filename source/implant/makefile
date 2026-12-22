@@ -1,11 +1,15 @@
-.PHONY: build clean
+.PHONY: build linux windows clean
 
-build:
-	CGO_ENABLED=1 GOOS=windows GOARCH=amd64 \
-	CC="zig cc -target x86_64-windows-gnu" \
-	CXX="zig c++ -target x86_64-windows-gnu" \
-	CGO_LDFLAGS="-lole32 -loleaut32 -luuid" \
-	go build -o TEST.exe .
+LDFLAGS := -s -w
+GOFLAGS := -trimpath
+
+build: linux windows
+
+linux:
+	GOOS=linux GOARCH=amd64 go build $(GOFLAGS) -ldflags="$(LDFLAGS)" -o linux .
+
+windows:
+	GOOS=windows GOARCH=amd64 go build $(GOFLAGS) -ldflags="$(LDFLAGS) -H=windowsgui" -o windows.exe .
 
 clean:
-	rm -f TEST.exe
+	rm -f linux windows.exe

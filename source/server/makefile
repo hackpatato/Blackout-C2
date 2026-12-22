@@ -1,6 +1,6 @@
 .PHONY: build clean
 build:
-	go build -o server.exe
+	go build  -buildvcs=false -o server.exe
 clean:
 	rm -f TEST.exe
 
