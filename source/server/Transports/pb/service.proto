@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "example.com/myserver";
+
+service CallTheFunc {
+    rpc GetUser(FuncRequest) returns (FuncResponse);
+}
+
+message FuncRequest {
+    int32 id1 = 1; // Whoami
+    int32 id2 = 2; // Unhook
+    int32 id3 = 3; // ExecuteCommands
+
+}
+
+message FuncResponse {
+    string value1 = 1; // Whoami
+    string value2 = 2; // Unhook
+    string value3 = 3; // ExecuteCommands
+
+}
