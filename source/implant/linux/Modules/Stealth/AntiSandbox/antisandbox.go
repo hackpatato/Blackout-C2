@@ -17,7 +17,8 @@ import (
 )
 
 
-
+// Originally developed by hackpatato (its me) and submitted
+// to Sliver as part of PR 2473.
 
 // Unhooking Linux EDRs
 
