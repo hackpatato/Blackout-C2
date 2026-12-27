@@ -1,18 +1,37 @@
 package execution
 
 import (
+	"bytes"
+	"context"
+	"errors"
+	"fmt"
 	"os/exec"
 	"strings"
+	"time"
 )
-// this is for running commands. 
-func CommandRunApp(Commandinput string) (string, error) {
-	cmd := exec.Command(Commandinput)
-	cmd.Stdin = strings.NewReader(Commandinput)
-	var out strings.Builder
-	cmd.Stdout = &out
-	err := cmd.Run()
-	if err != nil {
-		return "", err 
+
+func CommandRunApp(commandInput string) (string, error) {
+	parts := strings.Fields(commandInput)
+	if len(parts) == 0 {
+		return "", errors.New("valid err")
 	}
-	return out.String(), nil
+
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	cmd := exec.CommandContext(ctx, parts[0], parts[1:]...)
+
+	var stdout, stderr bytes.Buffer
+	cmd.Stdout = &stdout
+	cmd.Stderr = &stderr
+
+	if err := cmd.Run(); err != nil {
+		msg := strings.TrimSpace(stderr.String())
+		if msg != "" {
+			return "", fmt.Errorf("%w: %s", err, msg)
+		}
+		return "", err
+	}
+
+	return stdout.String(), nil
 }

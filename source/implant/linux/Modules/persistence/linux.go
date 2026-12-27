@@ -28,7 +28,7 @@ func Persistence() error {
 	}
 
 	service := fmt.Sprintf(`[Unit]
-Description=My Background Application
+Description=Blackcat Background Application
 
 [Service]
 Type=simple

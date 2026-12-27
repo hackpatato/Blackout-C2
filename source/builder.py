@@ -7,7 +7,7 @@ userinputs = input("implant (1) or server (2)", )
 if userinputs == "1":
     end = subprocess.run(
     ["make"],
-    cwd="./implant",
+    cwd="./implant/linux",
     capture_output=True,
     text=True,
     check=False,

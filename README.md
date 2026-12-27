@@ -1,12 +1,11 @@
-
 # Blackout C2 
 
 [![GPLv3 License](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://opensource.org/licenses/)
 
 
-Blackout C2  is a C2 framework that runs on both Linux and Windows. Its development goal is to create a fast, easy-to-use C2 tool.
+Blackout C2  is a C2 framework that runs on Linux . Its development goal is to create a fast, easy-to-use C2 tool.
 
- ## Quote
+## Quote
  **Don't you worry, it's gonna be like I'm not even here**
 - Lalo Salamanca
 
