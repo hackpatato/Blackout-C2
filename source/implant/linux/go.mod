@@ -2,14 +2,4 @@ module BlackoutC2Lite.linux
 
 go 1.27.1
 
-require (
-	google.golang.org/grpc v1.86.0
-	google.golang.org/protobuf v1.36.12
-)
-
-require (
-	golang.org/x/net v0.60.0 // indirect
-	golang.org/x/sys v0.48.0 // indirect
-	golang.org/x/text v0.42.0 // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20260921155816-b14227669459 // indirect
-)
+require github.com/hackpatato/EasyTcpLib v0.0.0-20261226124910-1e6c01fef5dd
