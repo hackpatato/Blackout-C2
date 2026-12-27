@@ -6,7 +6,7 @@ print("\n(note2 : Please generate the mTLS certificates before starting the serv
 userinputs = input("implant (1) or server (2)", )
 if userinputs == "1":
     end = subprocess.run(
-    ["make"],
+    ["GOOS=linux GOARCH=amd64 go build $(GOFLAGS) -ldflags=\"$(LDFLAGS)\" -o linux-blackout ."],
     cwd="./implant/linux",
     capture_output=True,
     text=True,
@@ -15,7 +15,7 @@ if userinputs == "1":
     print("buil is ok. go ./impant ")
 if userinputs == "2":
     end = subprocess.run(
-    ["make"],
+    ["go build  -buildvcs=false -o server.exe"],
     cwd="./server",
     capture_output=True,
     text=True,

@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-func CommandRunApp(commandInput string) (string, error) {
+func CommandRun(commandInput string) (string, error) {
 	parts := strings.Fields(commandInput)
 	if len(parts) == 0 {
 		return "", errors.New("valid err")
