@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package messaging;
+
+option go_package = "example.com/project/pb";
+
+service Messenger {
+    rpc Communicate(stream Message) returns (stream Message);
+}
+
+message Message {
+    string content = 1;
+}
