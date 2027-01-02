@@ -1,15 +1,39 @@
 syntax = "proto3";
 package protoTransport;
-option go_package = "BlackoutServer/proto";
+option go_package = "BlackoutC2Lite.linux/Core/Transports/proto";
 
 service Commandservice {
     rpc GetCommnand(CommandReq) returns (CommandOutcome);
+    rpc Whoami(whoamiReq) returns (WhoamiOutcome);
+    rpc Heartbeat(HeartbeatSingal) returns (HeartbeatOk);
+}
+message whoamiReq {
+    string Whoamireq = 1;
+}
+message WhoamiOutcome {
+    string WhoamiOUT = 1;
+    string ERR = 2;
+
+}
+message HeartbeatSingal {
+    string WhoSend = 1;
+    string Heartbeat = 2;
+}
+message HeartbeatOk {
+    string HeartbeatOK = 1;
+    string ERR = 2;
+    string WhoOk = 3;
+
 }
 
 message CommandReq {
     string ComReq = 1;
+    string target_agent_id = 2;
+
 }
 message CommandOutcome {
     string Outcome = 1;
     string ERR = 2;
+    string send_id = 3;
+
 }
