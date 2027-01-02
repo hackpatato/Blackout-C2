@@ -1,0 +1,14 @@
+{
+    "implant": [
+        {
+            "serverip" : "write here",
+            "logs " : "true",
+            "garble" : "true"
+        }
+    ],
+    "server" : [
+        {
+            "serverip" : "write here"
+        }
+    ]
+}

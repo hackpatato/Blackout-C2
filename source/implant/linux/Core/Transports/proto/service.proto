@@ -1,0 +1,15 @@
+syntax = "proto3";
+package protoTransport;
+option go_package = "BlackoutC2Lite.linux/Core/Transports/proto";
+
+service Commandservice {
+    rpc GetCommnand(CommandReq) returns (CommandOutcome);
+}
+
+message CommandReq {
+    string ComReq = 1;
+}
+message CommandOutcome {
+    string Outcome = 1;
+    string ERR = 2;
+}
